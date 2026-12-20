@@ -16,9 +16,16 @@ jobs:
   ci:
     name: CI
     runs-on: ubuntu-latest
+    # Same Arch packages as the workstation.
+    container:
+      # base tag, pinned by digest
+      image: >-
+        ghcr.io/archlinux/archlinux@sha256:9e70a357f286398a4858b8105744945d59a4000270ecf54bae6312732933ca7f
     steps:
+      # checkout needs git for a real clone.
+      - run: pacman --sync --refresh --sysupgrade --needed --noconfirm git
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
-          # zizmor artipacked: do not persist the checkout token in .git/config
+          # zizmor artipacked: keep token out of .git/config
           persist-credentials: false
       - run: bash .github/scripts/ci.bash

@@ -9,9 +9,9 @@ with **Use this template**.
 
 ## What's enforced
 
-[pre-commit](https://pre-commit.com) runs the gate locally and in CI. Most
-linters are static binaries. Python and Node appear only for pre-commit,
-yamllint, and markdownlint-cli2, which publish no binaries.
+[pre-commit](https://pre-commit.com) runs the gate locally and in CI.
+Every tool is an Arch Linux package from the `extra` repository. CI
+installs the same packages, so both sides run like for like.
 
 - **required tools present**: fails at once and lists every missing tool.
   The repo never installs anything on your machine.
@@ -114,7 +114,7 @@ The scripts in this repo follow the unenforced sections by hand.
 | shellharden | It enforces minimal braces. Upstream declined a braces-everywhere mode (anordal/shellharden#43). SC2248 and SC2250 cover its role. |
 | checkbashisms | It checks POSIX sh portability and skips bash scripts by design. |
 | beautysh | A second formatter would fight shfmt. |
-| pre-commit-hooks | It ships only on PyPI. P050 covers its executable-bit check. |
+| pre-commit-hooks | Arch does not package it. P050 covers its executable-bit check. |
 | bash-language-server | It is editor tooling that wraps shellcheck and shfmt. The gate runs both directly. |
 | super-linter, MegaLinter, Trunk | Meta-linters. This template ships native, project-local configs instead. |
 | bats, shellspec, shunit2 | Test frameworks, not linters. |
@@ -124,12 +124,14 @@ The scripts in this repo follow the unenforced sections by hand.
 1. Generate a repository from this template.
 2. Put the required tools on `PATH`: `bash`, `shellcheck`, `shfmt`,
    `actionlint`, `zizmor`, `yamllint`, `yamlfmt`, `markdownlint-cli2`, and
-   `pre-commit`. Any install method works. The first hook names anything
-   missing.
+   `pre-commit`. Install the Arch `extra` packages to match CI. The first
+   hook names anything missing.
 3. Run `pre-commit install`.
 
-CI (`.github/workflows/ci.yml`) runs the same gate. It installs pinned
-versions of each tool from upstream releases; see `.github/scripts/ci.bash`.
+CI (`.github/workflows/ci.yml`) runs the same gate in an Arch Linux
+container, pinned by digest. `.github/scripts/ci.bash` upgrades the image
+and installs the packages from `extra`. Versions follow the repository,
+as on an updated workstation.
 
 ## License
 
