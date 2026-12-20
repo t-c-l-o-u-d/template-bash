@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright 2026 tcloud
+# Every optional check, incl. SC2248, SC2250.
+enable=all
+external-sources=true

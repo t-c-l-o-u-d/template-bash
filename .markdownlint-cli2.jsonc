@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright 2026 tcloud
+{
+  "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/main/schema/markdownlint-cli2-config-schema.json",
+  // Skip files that git ignores.
+  "gitignore": true,
+  // Agent notes; vendored Google guide.
+  "ignores": [".claude/**", "docs/shellguide.md"],
+  "config": {
+    "MD013": {
+      "line_length": 80,
+      "code_blocks": false,
+      // Tables cannot wrap.
+      "tables": false
+    }
+  }
+}

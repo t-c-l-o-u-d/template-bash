@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright 2026 tcloud
+# Bash lint gate. Tools come from PATH.
+# Excluded tools: see README.md.
+---
+repos:
+  - repo: local
+    hooks:
+      - id: check-required-tools
+        name: required tools present
+        entry: scripts/check_required_tools.bash
+        language: script
+        always_run: true
+        pass_filenames: false
+        require_serial: true
+      - id: bash-syntax
+        name: bash -n (syntax)
+        entry: bash -c 'for f in "$@"; do bash -n "$f" || exit 1; done' --
+        language: system
+        types:
+          - shell
+        require_serial: true
+      - id: shellcheck
+        name: shellcheck
+        entry: shellcheck --format=gcc
+        language: system
+        types:
+          - shell
+        require_serial: true
+      # Options live in .editorconfig.
+      - id: shfmt
+        name: shfmt
+        entry: shfmt --diff
+        language: system
+        types:
+          - shell
+        require_serial: true
+      # P0xx and P1xx checks; see README.md.
+      - id: lint-bash-style
+        name: lint-bash-style
+        entry: scripts/lint_bash_style.bash
+        language: script
+        types:
+          - shell
+        require_serial: true
+      # Also checks run: blocks with shellcheck.
+      - id: actionlint
+        name: actionlint
+        entry: actionlint
+        language: system
+        files: ^\.github/workflows/.*\.ya?ml$
+        require_serial: true
+      # --offline: no network or token needed.
+      - id: zizmor
+        name: zizmor
+        entry: zizmor --offline
+        language: system
+        files: ^\.github/workflows/.*\.ya?ml$
+        require_serial: true
+      - id: yamllint
+        name: yamllint
+        entry: yamllint --strict --format auto
+        language: system
+        types:
+          - yaml
+        require_serial: true
+      - id: yamlfmt
+        name: yamlfmt
+        entry: yamlfmt -lint
+        language: system
+        types:
+          - yaml
+        require_serial: true
+      - id: markdownlint-cli2
+        name: markdownlint-cli2
+        entry: markdownlint-cli2
+        language: system
+        types:
+          - markdown
+        require_serial: true
